@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Image Resampling</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <section class="intro">
+        <h1>Image Resampling Playground</h1>
+        <p>Explore how different scaling techniques affect image quality.</p>
+      </section>
+
+      <section class="toolbar">
+        <input
+          type="file"
+          id="image-input"
+          accept="image/*"
+          aria-label="Choose source image"
+        />
+
+        <div class="scale-controls">
+          <label for="scale-input">Scale factor</label>
+
+          <input type="number" id="scale-input" min="1" step="1" value="2" />
+
+          <button id="scale-button">Scale image</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Original image</h2>
+        <p>Source image at its original resolution.</p>
+
+        <div class="canvas-container">
+          <canvas id="original"></canvas>
+        </div>
+      </section>
+
+      <section class="comparison">
+        <article class="card">
+          <h2>Default interpolation</h2>
+          <p>Browser-native image scaling.</p>
+
+          <div class="canvas-container">
+            <canvas id="bad-scaled"></canvas>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Nearest neighbour</h2>
+          <p>Custom pixel-by-pixel scaling algorithm.</p>
+
+          <div class="canvas-container">
+            <canvas id="good-scaled"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <footer>Built with JavaScript and the HTML Canvas API</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
